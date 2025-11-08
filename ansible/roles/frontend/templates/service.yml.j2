@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ frontend_service_name }}
+spec:
+  selector:
+    app: {{ frontend_app_label }}
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: {{ frontend_service_type }}

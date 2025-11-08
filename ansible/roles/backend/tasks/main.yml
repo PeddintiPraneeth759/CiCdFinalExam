@@ -1,0 +1,9 @@
+- name: Create backend deployment
+  community.kubernetes.k8s:
+    state: present
+    template: 'deployment.yml.j2'
+
+- name: Create backend service
+  community.kubernetes.k8s:
+    state: present
+    template: 'service.yml.j2'

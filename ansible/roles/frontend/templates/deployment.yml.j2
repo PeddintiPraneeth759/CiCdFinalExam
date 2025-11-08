@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ frontend_deployment_name }}
+  labels:
+    app: {{ frontend_app_label }}
+spec:
+  replicas: {{ frontend_replicas }}
+  selector:
+    matchLabels:
+      app: {{ frontend_app_label }}
+  template:
+    metadata:
+      labels:
+        app: {{ frontend_app_label }}
+    spec:
+      containers:
+      - name: {{ frontend_container_name }}
+        image: {{ frontend_image_name }}:{{ frontend_image_tag }}
+        ports:
+        - containerPort: 80

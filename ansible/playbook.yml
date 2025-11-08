@@ -1,0 +1,34 @@
+- hosts: localhost
+  vars:
+    # Frontend variables
+    frontend_deployment_name: frontend-deployment
+    frontend_app_label: frontend
+    frontend_replicas: 2
+    frontend_container_name: frontend-container
+    frontend_image_name: your-docker-registry/bloodbank-frontend
+    frontend_image_tag: latest
+    frontend_service_name: frontend-service
+    frontend_service_type: LoadBalancer
+
+    # Backend variables
+    backend_deployment_name: backend-deployment
+    backend_app_label: backend
+    backend_replicas: 2
+    backend_container_name: backend-container
+    backend_image_name: your-docker-registry/bloodbank-backend
+    backend_image_tag: latest
+    backend_service_name: backend-service
+    backend_service_type: ClusterIP
+
+  tasks:
+    # In a real-world scenario, you would have tasks here to:
+    # 1. Build the Docker images for the frontend and backend
+    # 2. Push the images to a Docker registry
+
+    - name: Deploy frontend
+      include_role:
+        name: frontend
+
+    - name: Deploy backend
+      include_role:
+        name: backend
